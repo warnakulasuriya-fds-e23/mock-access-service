@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info:
+  title: Door Access Mock Service
+  version: 1.0.0
+  description: Mock API for remotely opening doors by ID.
+servers:
+  - url: http://localhost:8000
+paths:
+  /api/door/remoteOpenById:
+    post:
+      summary: Remotely open a door by ID
+      description: Opens a door for a specified interval using an access token.
+      parameters:
+        - name: doorId
+          in: query
+          required: true
+          schema:
+            type: string
+          description: The ID of the door to open.
+        - name: interval
+          in: query
+          required: true
+          schema:
+            type: string
+          description: The interval (duration) to keep the door open.
+        - name: access_token
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Access token for authentication.
+      responses:
+        '200':
+          description: Request handled successfully
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Request handled successfully
+        '400':
+          description: Missing required query parameters
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "Missing required query parameters: doorId, interval, or access_token"
+        '405':
+          description: Only POST method is allowed
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Only POST method is allowed

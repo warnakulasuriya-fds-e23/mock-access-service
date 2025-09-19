@@ -6,7 +6,7 @@ endpoints:
 
     service:
       basePath: /
-      port: 9090
+      port: 8000
 
     type: REST
 

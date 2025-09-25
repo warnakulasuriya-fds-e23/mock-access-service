@@ -10,8 +10,8 @@ import (
 
 // The handler function for our mock endpoint.
 func remoteOpenByIdHandler(w http.ResponseWriter, r *http.Request) {
-	// Log the incoming request details.
-	log.Println("--- Request Details ---")
+	// 🔔 A new request has arrived!
+	log.Println("--- 🚀 NEW INCOMING REQUEST 🚀 ---")
 	log.Printf("Method: %s", r.Method)
 	log.Printf("URL: %s", r.URL.String())
 	log.Printf("Headers: %v", r.Header)
@@ -22,10 +22,12 @@ func remoteOpenByIdHandler(w http.ResponseWriter, r *http.Request) {
 		log.Printf("Body: %s", string(body))
 	}
 	defer r.Body.Close()
-	log.Println("-----------------------")
+	log.Println("---------------------------------")
 
 	// We only want to handle POST requests.
 	if r.Method != http.MethodPost {
+		// ❌ Error: Method Not Allowed
+		log.Printf("❌ ERROR: Received a %s request, but only POST is allowed!", r.Method)
 		http.Error(w, "Only POST method is allowed", http.StatusMethodNotAllowed)
 		return
 	}
@@ -38,15 +40,20 @@ func remoteOpenByIdHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Validate that the required parameters are present.
 	if doorId == "" || interval == "" || accessToken == "" {
+		// 🚨 Warning: Missing Parameters
+		log.Println("🚨 WARNING: Missing one or more required query parameters!")
+		log.Printf("doorId: %s, interval: %s, access_token: %s", doorId, interval, accessToken)
 		http.Error(w, "Missing required query parameters: doorId, interval, or access_token", http.StatusBadRequest)
 		return
 	}
 
 	// Log the successfully parsed parameters.
-	log.Printf("Successfully parsed parameters:")
-	log.Printf("DoorId: %s", doorId)
-	log.Printf("Interval: %s", interval)
-	log.Printf("AccessToken: %s", accessToken)
+	// ✅ Success!
+	log.Println("✅ SUCCESS! A valid request to open the door was received.")
+	log.Printf("🚪 Door ID: %s", doorId)
+	log.Printf("⏳ Open Duration (seconds): %s", interval)
+	log.Printf("🔑 Access Token: %s", accessToken)
+	log.Println("---------------------------------")
 
 	// Respond with a success status code (200 OK).
 	w.WriteHeader(http.StatusOK)
@@ -64,8 +71,11 @@ func main() {
 	}
 
 	// Start the server and listen for incoming requests.
-	log.Printf("Server is starting on port %s", port)
+	// 🟢 Server starting!
+	log.Printf("🟢 Server is now live and listening on port %s", port)
+	log.Println("Ready to handle door open requests!")
 	if err := http.ListenAndServe(":"+port, nil); err != nil {
-		log.Fatal(err)
+		// 💥 Fatal Error
+		log.Fatalf("💥 FATAL ERROR: Server failed to start! Reason: %v", err)
 	}
 }
